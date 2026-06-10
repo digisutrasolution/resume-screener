@@ -53,11 +53,11 @@
 
 All sample data, placeholders, and examples must reflect Indian recruitment scenarios:
 
-- **Names:** Rohit Kumar, Priya Sharma, Anand Pillai, Sneha Reddy, Arjun Mehta (and similar)
-- **Companies:** TCS, Infosys, Wipro, Razorpay, Flipkart, Paytm, Zerodha, PhonePe (and similar Indian companies)
-- **Cities:** Bangalore, Pune, Hyderabad, Mumbai, Chennai, Indore, Ahmedabad (Indian cities only)
-- **Salary/Package:** Indian Rupees, LPA notation (e.g., 22 LPA)
-- **Education:** IIT, NIT, BITS, VIT, Anna University, IIIT (Indian institutions)
+- **Names:** Karan Malhotra, Divya Nair, Siddharth Joshi, Meghna Iyer, Tanveer Shaikh (and similar)
+- **Companies:** Swiggy, Meesho, CRED, BrowserStack, Freshworks, Ola, Nykaa, Groww (and similar Indian companies)
+- **Cities:** Bengaluru, Noida, Gurgaon, Kolkata, Jaipur, Bhubaneswar, Chandigarh (Indian cities only)
+- **Salary/Package:** Indian Rupees, LPA notation (e.g., 18 LPA)
+- **Education:** IIM, XLRI, Symbiosis, Manipal University, SRM Institute, Amity University (Indian institutions)
 
 ---
 
