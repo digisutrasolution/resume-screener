@@ -3,7 +3,7 @@
 ## Project Overview
 
 **Project:** AI Resume Screener Tool for Indian HR Consultants
-**Owner:** Abhijeet (AI Learners India)
+**Owner:** Sandy (DigiSutra Solutions)
 **Goal:** A single-file HTML tool that helps Indian HR consultants and recruitment agencies score multiple resumes against a job description automatically.
 
 ---
@@ -39,7 +39,7 @@
 
 ## Scoring Rules
 
-> **Do not change the scoring weights without explicit instruction from Abhijeet.**
+> **Do not change the scoring weights without explicit instruction from Sandy.**
 
 | Category | Weight |
 |---|---|
