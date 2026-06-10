@@ -23,19 +23,21 @@
       --accent-strong:#C2410C;
       --accent-dim:   #FFF7ED;
       --info:         #0EA5E9;
-      --bg:           #FAFAF9;
+      --bg:           #F5F4F2;
       --surface:      #FFFFFF;
       --text:         #1C1917;
       --muted:        #78716C;
       --border:       #E7E5E4;
+      --card-border:  rgba(0,0,0,0.08);
       --success:      #16A34A;
       --warning:      #D97706;
       --danger:       #DC2626;
-      --shadow-sm:    0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-      --shadow-md:    0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
-      --shadow-lg:    0 10px 30px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.05);
+      --header-bg:    #111110;
+      --shadow-sm:    0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md:    0 4px 20px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.06);
+      --shadow-lg:    0 12px 36px rgba(0,0,0,0.13), 0 4px 10px rgba(0,0,0,0.07);
       --radius:       10px;
-      --radius-lg:    14px;
+      --radius-lg:    16px;
       --ease:         200ms ease-out;
       --serif:        'Instrument Serif', Georgia, serif;
       --sans:         'Inter', system-ui, -apple-system, sans-serif;
@@ -56,27 +58,16 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top gradient accent bar */
-    body::before {
-      content: '';
-      display: block;
-      height: 3px;
-      background: linear-gradient(90deg, #1C1917 0%, #EA580C 45%, #F97316 100%);
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 200;
-    }
-
     /* =============================================
-       TOPBAR
+       TOPBAR — dark premium header
     ============================================= */
     .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      background: #2b2a29;
+      border-bottom: none;
       position: sticky;
-      top: 3px;
+      top: 0;
       z-index: 100;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.07), 0 2px 12px rgba(0,0,0,0.25);
     }
 
     .topbar-inner {
@@ -101,22 +92,21 @@
 
     .wordmark {
       font-family: var(--sans);
-      font-size: 1rem;
+      font-size: 2rem;
       font-weight: 700;
       color: var(--primary);
-      letter-spacing: -0.03em;
       white-space: nowrap;
     }
 
-    .wordmark-divider { color: var(--border); font-weight: 300; font-size: 1rem; line-height: 1; }
+    .wordmark-divider { color: rgba(255,255,255,0.2); font-weight: 300; font-size: 1rem; line-height: 1; }
 
-    .wordmark-tagline { font-size: 0.75rem; font-family: var(--sans); font-weight: 500; color: var(--muted); letter-spacing: 0.01em; white-space: nowrap; }
+    .wordmark-tagline { font-size: 0.75rem; font-family: var(--sans); font-weight: 500; color: rgba(255,255,255,0.5); letter-spacing: 0.01em; white-space: nowrap; }
 
     .version-pill {
       font-size: 0.7rem;
-      color: var(--muted);
-      background: #F5F5F4;
-      border: 1px solid var(--border);
+      color: rgba(255,255,255,0.55);
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.13);
       padding: 0.2rem 0.65rem;
       border-radius: 20px;
     }
@@ -210,8 +200,8 @@
     .input-panel {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
     }
 
     @media (max-width: 768px) {
@@ -223,42 +213,55 @@
       .site-footer  { padding: 1.25rem; }
     }
 
-    .input-col { display: flex; flex-direction: column; gap: 0.35rem; }
+    .input-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+    }
 
     .col-label {
-      font-size: 0.82rem;
+      font-size: 0.87rem;
       font-weight: 600;
       color: var(--text);
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.5rem;
+      border-left: 3px solid var(--accent);
+      padding-left: 0.6rem;
+      margin-bottom: 0.15rem;
     }
 
-    .col-label svg { width: 15px; height: 15px; color: var(--muted); flex-shrink: 0; }
+    .col-label svg { width: 15px; height: 15px; color: var(--accent); flex-shrink: 0; }
 
     /* Drop zone */
     .dropzone {
       border: 1.5px dashed var(--border);
       border-radius: var(--radius);
-      padding: 1rem;
+      padding: 1.25rem 1rem;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.25rem;
-      transition: border-color var(--ease), background var(--ease);
+      gap: 0.3rem;
+      transition: border-color var(--ease), background var(--ease), box-shadow var(--ease);
       cursor: default;
     }
 
     .dropzone:hover, .dropzone.drag-over {
       border-color: var(--accent);
       background: var(--accent-dim);
+      box-shadow: 0 0 0 3px rgba(234,88,12,0.08);
     }
 
     .dropzone-icon {
-      width: 26px; height: 26px;
+      width: 32px; height: 32px;
       color: var(--muted);
-      opacity: 0.65;
+      opacity: 0.55;
     }
 
     .dropzone-text { font-size: 0.78rem; color: var(--muted); }
@@ -293,28 +296,46 @@
     .file-status.error { color: var(--danger); }
     .file-status[hidden], .file-list[hidden] { display: none; }
 
-    .file-list { display: flex; flex-direction: column; gap: 0.3rem; }
+    .file-list { display: flex; flex-direction: column; gap: 0.4rem; }
 
     .file-list-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      color: var(--muted);
-      background: #F5F5F4;
-      border-radius: 6px;
-      padding: 0.3rem 0.65rem;
+      gap: 0.5rem;
+      font-size: 0.77rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      transition: border-color var(--ease), box-shadow var(--ease);
+      animation: fadeInUp 150ms ease-out both;
     }
+
+    .file-list-item:hover { border-color: #D6D3D1; box-shadow: var(--shadow-sm); }
+
+    .file-list-item-name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .file-list-item-icon { flex-shrink: 0; color: var(--accent); opacity: 0.8; }
 
     .file-remove-btn {
       background: none; border: none;
-      color: var(--muted);
+      color: #C4C0BB;
       cursor: pointer;
-      font-size: 0.8rem;
-      padding: 0; line-height: 1;
-      transition: color var(--ease);
+      font-size: 0.75rem;
+      padding: 0.1rem 0.2rem; line-height: 1;
+      border-radius: 4px;
+      transition: color var(--ease), background var(--ease);
+      flex-shrink: 0;
     }
-    .file-remove-btn:hover { color: var(--danger); }
+    .file-remove-btn:hover { color: var(--danger); background: #FEE2E2; }
 
     .divider-or {
       display: flex;
@@ -366,9 +387,9 @@
 
     .input-col textarea:focus {
       outline: none;
-      border-color: var(--primary);
+      border-color: var(--accent);
       background: #FFFFFF;
-      box-shadow: inset 0 1px 3px rgba(0,0,0,0.02), 0 0 0 3px rgba(30,27,75,0.07);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.02), 0 0 0 3px rgba(234,88,12,0.12);
     }
 
     /* =============================================
@@ -377,6 +398,7 @@
     .action-bar {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 0.75rem;
       margin-bottom: 1.5rem;
       flex-wrap: wrap;
@@ -401,23 +423,23 @@
       background: linear-gradient(135deg, #C2410C 0%, #F97316 100%);
       color: #fff;
       border: none;
-      padding: 0.75rem 1.75rem;
-      font-size: 0.875rem;
+      padding: 0.82rem 2.25rem;
+      font-size: 0.95rem;
       font-weight: 600;
       font-family: var(--sans);
       border-radius: var(--radius);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      transition: opacity var(--ease), transform var(--ease), box-shadow var(--ease);
-      box-shadow: 0 2px 8px rgba(234,88,12,0.30);
+      gap: 0.5rem;
+      transition: transform var(--ease), box-shadow var(--ease);
+      box-shadow: 0 2px 10px rgba(234,88,12,0.35);
+      letter-spacing: 0.01em;
     }
 
     #btn-score:hover:not(:disabled) {
-      opacity: 0.9;
-      transform: translateY(-1px);
-      box-shadow: 0 5px 18px rgba(234,88,12,0.38);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(234,88,12,0.45), 0 0 0 4px rgba(249,115,22,0.18);
     }
 
     #btn-score:active:not(:disabled) { transform: translateY(0); }
@@ -481,11 +503,11 @@
     }
 
     .results-heading {
-      font-family: var(--serif);
-      font-size: 1.75rem;
-      font-weight: 400;
+      font-family: var(--sans);
+      font-size: 1.35rem;
+      font-weight: 700;
       color: var(--primary);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
       display: flex;
       align-items: center;
       gap: 0.5rem;
@@ -523,28 +545,29 @@
 
     .filter-tabs {
       display: flex;
-      border-bottom: 1px solid var(--border);
+      gap: 0.4rem;
+      padding-bottom: 1rem;
     }
 
     .filter-tab {
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      padding: 0.45rem 1rem;
-      font-size: 0.8rem;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 20px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.79rem;
       font-weight: 500;
       font-family: var(--sans);
       color: var(--muted);
       cursor: pointer;
-      margin-bottom: -1px;
-      transition: color var(--ease), border-color var(--ease);
+      transition: color var(--ease), background var(--ease), border-color var(--ease);
     }
 
-    .filter-tab:hover { color: var(--text); }
+    .filter-tab:hover:not(.active) { background: var(--border); color: var(--text); }
 
     .filter-tab.active {
-      color: var(--primary);
-      border-bottom-color: var(--accent);
+      background: var(--accent-dim);
+      border-color: #FED7AA;
+      color: var(--accent-strong);
       font-weight: 600;
     }
 
@@ -590,23 +613,23 @@
     ============================================= */
     .result-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--border);
-      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      border-left: 3px solid var(--border);
+      border-radius: var(--radius-lg);
       overflow: hidden;
       animation: fadeInUp 300ms ease-out both;
-      transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+      transition: transform var(--ease), box-shadow var(--ease);
+      box-shadow: var(--shadow-sm);
     }
 
     .result-card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
-      border-color: #D6D3D1;
     }
 
-    .result-card.tier-strong { border-left-color: var(--success); }
-    .result-card.tier-maybe  { border-left-color: var(--warning); }
-    .result-card.tier-skip   { border-left-color: var(--danger);  }
+    .result-card.tier-strong { border-left-color: var(--success); border-left-width: 4px; }
+    .result-card.tier-maybe  { border-left-color: var(--warning); border-left-width: 4px; }
+    .result-card.tier-skip   { border-left-color: var(--danger);  border-left-width: 4px; }
     .result-card.filtered-out { display: none; }
 
     /* grid: checkbox | rank | info | score-col */
@@ -615,7 +638,7 @@
       grid-template-columns: 20px 2.5rem 1fr auto;
       align-items: center;
       gap: 1rem;
-      padding: 1.25rem 1.5rem;
+      padding: 1.35rem 1.6rem;
       cursor: pointer;
       user-select: none;
     }
@@ -630,7 +653,7 @@
     .card-rank {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 1.5rem;
+      font-size: 1.75rem;
       color: #D6D3D1;
       line-height: 1;
       font-variant-numeric: tabular-nums;
@@ -639,13 +662,13 @@
     .card-info { min-width: 0; }
 
     .card-name {
-      font-weight: 600;
-      font-size: 1rem;
+      font-weight: 700;
+      font-size: 1.05rem;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-bottom: 0.15rem;
+      margin-bottom: 0.2rem;
     }
 
     .card-meta {
@@ -666,12 +689,17 @@
     /* Circular arc score indicator — SVG with circumference ≈ 100 */
     .score-arc-wrap {
       position: relative;
-      width: 56px; height: 56px;
+      width: 60px; height: 60px;
       flex-shrink: 0;
+      border-radius: 50%;
     }
 
+    .result-card.tier-strong .score-arc-wrap { background: rgba(22,163,74,0.06); }
+    .result-card.tier-maybe  .score-arc-wrap { background: rgba(217,119,6,0.06);  }
+    .result-card.tier-skip   .score-arc-wrap { background: rgba(220,38,38,0.05);  }
+
     .score-arc-svg {
-      width: 56px; height: 56px;
+      width: 60px; height: 60px;
       transform: rotate(-90deg); /* start arc at 12 o'clock */
     }
 
@@ -709,9 +737,10 @@
     .tier-pill {
       font-size: 0.67rem;
       font-weight: 600;
-      padding: 0.15rem 0.55rem;
+      padding: 0.22rem 0.7rem;
       border-radius: 20px;
       white-space: nowrap;
+      letter-spacing: 0.01em;
     }
 
     .tier-pill.tier-strong { background: #DCFCE7; color: #166534; }
@@ -738,12 +767,7 @@
     .card-detail-inner {
       border-top: 1px solid var(--border);
       padding: 1.5rem;
-      background: repeating-linear-gradient(
-        -45deg,
-        #FAFAF9 0px, #FAFAF9 5px,
-        #F5F5F4 5px, #F5F5F4 6px
-      );
-      background-size: 8px 8px;
+      background: var(--bg);
     }
 
     .detail-contact {
@@ -774,8 +798,9 @@
     .detail-block {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      box-shadow: var(--shadow-sm);
     }
 
     .detail-sec-label {
@@ -790,14 +815,15 @@
     .skills-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 
     .skill-chip {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 500;
-      padding: 0.18rem 0.5rem;
-      border-radius: 4px;
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
     }
 
-    .skill-chip.matched { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; }
-    .skill-chip.missed  { background: #FFFBEB; color: #854D0E; border: 1px solid #FDE68A; }
+    .skill-chip.matched  { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; }
+    .skill-chip.missed   { background: #FFFBEB; color: #854D0E; border: 1px solid #FDE68A; }
+    .skill-chip.detected { background: #F0F9FF; color: #0369A1; border: 1px solid #BAE6FD; }
 
     .skill-more { font-size: 0.72rem; color: var(--muted); font-style: italic; align-self: center; }
 
@@ -1241,7 +1267,7 @@
     .site-footer {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 1.5rem 2rem;
+      padding: 1.75rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1305,7 +1331,7 @@
           <rect x="30"   y="24"   width="7"   height="2.5"  fill="white" opacity="0.96"/>
         </svg>
         <div class="wordmark-text">
-          <span class="wordmark"><span style="color:#F97316">Digi</span><span style="color:#1C1917">Sutra</span></span>
+          <span class="wordmark"><span style="color:#F97316">Digi</span><span style="color:#FFFFFF">Sutra</span></span>
         </div>
       </div>
       <span class="version-pill">Internal Tool &middot; v2.0</span>
@@ -1443,19 +1469,7 @@ Skills: Java, Spring Boot, MySQL, REST APIs"
       <div class="format-guide-body">
         <div>
           <div class="fg-col-title">Job Description — Sample</div>
-          <pre class="fg-example">Role: Senior Full Stack Developer
-Location: Bengaluru / Gurgaon
-Experience: 3-6 years
-Package: 18-28 LPA
-
-Required Skills:
-- React, Node.js, TypeScript
-- PostgreSQL, MongoDB
-- AWS, Docker, Kubernetes
-
-Good to have:
-- GraphQL, Redis, Kafka</pre>
-          <p class="fg-note">
+           <p class="fg-note">
             Skill headings: <code>Required Skills</code> · <code>Mandatory Skills</code> · <code>Key Skills</code> · <code>Technical Skills</code> · <code>Must Have</code> · <code>Core Competencies</code><br>
             Experience: <code>3-6 years</code> · <code>Exp: 3-5 yrs</code> · <code>minimum 4 years</code><br>
             Location: any Indian city · <code>Remote</code> / <code>WFH</code> / <code>Pan India</code> → all candidates score full location points
@@ -1463,22 +1477,6 @@ Good to have:
         </div>
         <div>
           <div class="fg-col-title">Candidate Resumes — Sample (2 resumes)</div>
-          <pre class="fg-example">Karan Malhotra
-karan.malhotra@gmail.com | +91-9876543210 | Bengaluru
-Current: Swiggy
-5 years experience
-Education: B.Tech CSE, Manipal University, 2019
-
-Skills: React, Node.js, TypeScript, AWS, Docker
-
----
-
-DIVYA NAIR
-divya.nair@email.com | 9123456789 | Noida
-2020-2022 Meesho   2022-Present Groww
-B.Tech Computer Science, SRM Institute
-
-Skills: React, MongoDB, Node.js, Python, PostgreSQL</pre>
           <p class="fg-note">
             Name: Title Case, ALL-CAPS, or <code>Name: Karan Malhotra</code><br>
             Experience: <code>5 years</code> · <code>5+ years</code> · <code>18 months</code> · or date ranges like <code>2019-Present</code><br>
@@ -1693,10 +1691,12 @@ Skills: React, MongoDB, Node.js, Python, PostgreSQL</pre>
     }
 
     // ============================================================
-    // TECH SKILLS MASTER LIST
-    // Extend to improve skill detection coverage.
+    // SKILLS MASTER DICTIONARY
+    // Covers tech, HR, finance, sales, marketing and general domain skills.
+    // Add new skills here to extend detection coverage across any domain.
     // ============================================================
     const TECH_SKILLS = [
+      // ---- Software Engineering ------------------------------------
       'JavaScript','TypeScript','Python','Java','Kotlin','Go','Golang',
       'C++','C#','Ruby','PHP','Swift','Rust','Scala','R',
       'React','React.js','Angular','Vue','Vue.js','Next.js','Nuxt',
@@ -1715,6 +1715,48 @@ Skills: React, MongoDB, Node.js, Python, PostgreSQL</pre>
       'Selenium','Playwright','Cypress','Jest','Mocha','JUnit','TestNG',
       'Power BI','Tableau','Looker','Excel','SAP','Salesforce',
       'Blockchain','Solidity','Web3',
+      // ---- HR / Talent / People ------------------------------------
+      'Recruitment','Talent Acquisition','Sourcing','Screening','Interviewing','Headhunting',
+      'Onboarding','Offboarding','Joining Formalities','Exit Interview',
+      'Employee Engagement','Employee Relations','Employee Retention','Employee Experience',
+      'HR Operations','HR Generalist','HRBP','HR Business Partner',
+      'Payroll','Payroll Processing','Payroll Management','Salary Processing',
+      'Performance Management','Performance Appraisal','PMS','KRA','KPI','OKR',
+      'Training & Development','Learning & Development','L&D','Training Needs Analysis',
+      'Labour Laws','Labor Laws','Statutory Compliance','HR Compliance',
+      'PF','ESI','ESIC','Gratuity','Professional Tax',
+      'ATS','HRIS','HRMS','Workday','GreytHR','Zoho People','Darwinbox','SAP HR','SAP SuccessFactors','Keka',
+      'Naukri','LinkedIn Recruiter','Job Portals',
+      'Background Verification','BGV','Reference Check',
+      'Workforce Planning','Manpower Planning','Headcount Planning',
+      'Compensation & Benefits','Total Rewards',
+      'HR Analytics','HR Metrics','HR Policies',
+      'Industrial Relations','Grievance Handling',
+      'Bulk Hiring','Mass Hiring','Campus Recruitment','Lateral Hiring',
+      // ---- Office Productivity -------------------------------------
+      'MS Office','Microsoft Office','Microsoft Excel','Microsoft Word','Microsoft PowerPoint',
+      'Google Sheets','Google Docs','Google Workspace',
+      'Tally','Tally ERP','Tally Prime',
+      // ---- Finance / Accounting ------------------------------------
+      'Accounting','Bookkeeping','Financial Reporting','Financial Analysis','Financial Modeling',
+      'GST','TDS','Income Tax','Direct Tax','Indirect Tax',
+      'Audit','Internal Audit','Statutory Audit',
+      'MIS','Budgeting','Forecasting',
+      'Accounts Payable','Accounts Receivable',
+      'QuickBooks','Zoho Books',
+      // ---- Sales / Business Development ----------------------------
+      'Business Development','B2B Sales','B2C Sales','Inside Sales','Field Sales',
+      'Lead Generation','Cold Calling','Client Acquisition','Channel Sales',
+      'Account Management','Key Account Management',
+      'Customer Service','Customer Support','Customer Success',
+      // ---- Digital Marketing ---------------------------------------
+      'Digital Marketing','SEO','SEM','PPC','Google Ads','Facebook Ads',
+      'Social Media Marketing','Social Media Management','Content Marketing','Content Writing',
+      'Email Marketing','Performance Marketing','Google Analytics',
+      // ---- Operations / Quality ------------------------------------
+      'Operations Management','Process Improvement','Quality Management','ISO',
+      'Supply Chain','Logistics','Inventory Management','Procurement',
+      'Six Sigma','Lean','Kaizen','PMP',
     ];
 
     // ============================================================
@@ -1728,20 +1770,58 @@ Skills: React, MongoDB, Node.js, Python, PostgreSQL</pre>
     ];
 
     // ============================================================
+    // DYNAMIC SKILL EXTRACTOR
+    // Tokenises a structured JD skill section into individual skill
+    // names without requiring them to be in the TECH_SKILLS list.
+    // ============================================================
+    const SKILL_NOISE = /^(the|a|an|and|or|with|in|to|of|for|is|are|be|by|at|from|as|on|we|you|your|our|etc|other|any|all|both|some|good|strong|excellent|proficient|working|hands[\s-]on|experience|knowledge|understanding|ability|familiarity|exposure|awareness|minimum|preferred|mandatory|required)\b/i;
+
+    function extractSkillsFromSection(sectionText) {
+      return sectionText
+        .replace(/[-*•·►▸▶]\s*/g, '\n')       // bullets → newlines
+        .split(/[\n,;|]/)                        // split on common delimiters
+        .map(s => s.trim()
+                    .replace(/^[\d.)\]]+\s*/, '') // strip leading "1. " or "a)"
+                    .replace(/\s*[.:;]+$/, '')     // strip trailing punctuation
+                    .trim())
+        .filter(s => s.length >= 2 && s.length <= 55)  // reasonable length
+        .filter(s => !SKILL_NOISE.test(s))              // remove filler phrases
+        .filter(s => !/^\d+$/.test(s))                  // not a bare number
+        .filter((s, i, arr) =>                          // case-insensitive dedup
+          arr.findIndex(x => x.toLowerCase() === s.toLowerCase()) === i);
+    }
+
+    // ============================================================
     // JD PARSER
     // Returns { requiredSkills[], expMin, expMax, jdLocations[], isRemote }
     // ============================================================
     function parseJD(jdText) {
       const lower = jdText.toLowerCase();
 
-      // Narrow skill scan to any recognised skills section heading
-      let skillSearchText = jdText;
+      // Try to locate a structured "Required Skills" section heading
       const reqSection = jdText.match(
         /(?:Required|Mandatory|Key|Technical|Primary|Core\s*Competenc(?:y|ies)|Must[\s\-]*Have)\s*Skills?[:\s]*([\s\S]*?)(?=\n[A-Z][a-z]|\n\n[A-Z]|Good\s*to\s*have|Nice\s*to\s*have|Preferred|Desired|$)/i
       );
-      if (reqSection) skillSearchText = reqSection[1];
+      // Also try a plain "Skills:" section (without qualifier)
+      const plainSkillSection = !reqSection && jdText.match(
+        /\bSkills?[:\s]+([\s\S]*?)(?=\n[A-Z][a-z]|\n\n[A-Z]|Good\s*to\s*have|Preferred|Desired|$)/i
+      );
+      const foundSection = reqSection || plainSkillSection;
 
-      const requiredSkills = TECH_SKILLS.filter(s => skillPresentIn(s, skillSearchText));
+      let requiredSkills;
+      if (foundSection) {
+        // Dynamic: extract every listed item directly from the section text
+        const dynamic = extractSkillsFromSection(foundSection[1]);
+        // Add any TECH_SKILLS entries the tokeniser may have missed (e.g. slash-separated)
+        const dynamicLower = new Set(dynamic.map(s => s.toLowerCase()));
+        const fromList = TECH_SKILLS.filter(
+          s => skillPresentIn(s, foundSection[1]) && !dynamicLower.has(s.toLowerCase())
+        );
+        requiredSkills = [...dynamic, ...fromList];
+      } else {
+        // No structured section — scan full JD against master list
+        requiredSkills = TECH_SKILLS.filter(s => skillPresentIn(s, jdText));
+      }
 
       let expMin = null, expMax = null;
       const rangeMatch  = jdText.match(/(\d+)\s*[-–]\s*(\d+)\s*(?:years?|yrs?)/i);
@@ -1910,7 +1990,7 @@ Skills: React, MongoDB, Node.js, Python, PostgreSQL</pre>
         if (lower.includes(city.toLowerCase())) { location = city; break; }
       }
 
-      return { name, email, phone, experience, skills, currentCompany, education, location };
+      return { name, email, phone, experience, skills, currentCompany, education, location, rawText };
     }
 
     // ============================================================
@@ -1918,9 +1998,10 @@ Skills: React, MongoDB, Node.js, Python, PostgreSQL</pre>
     // Returns { total, skillScore, expScore, locationScore, matched[], missing[] }
     // ============================================================
     function scoreResume(parsed, jd) {
-      const resumeLower = parsed.skills.map(s => s.toLowerCase());
-      const matched = jd.requiredSkills.filter(s => resumeLower.includes(s.toLowerCase()));
-      const missing = jd.requiredSkills.filter(s => !resumeLower.includes(s.toLowerCase()));
+      // Match required JD skills directly against raw resume text so any skill —
+      // even one not in the TECH_SKILLS master list — is recognised.
+      const matched = jd.requiredSkills.filter(s => skillPresentIn(s, parsed.rawText));
+      const missing = jd.requiredSkills.filter(s => !skillPresentIn(s, parsed.rawText));
 
       const skillScore = jd.requiredSkills.length > 0
         ? Math.round(SCORING_WEIGHTS.skills * (matched.length / jd.requiredSkills.length))
@@ -1985,7 +2066,7 @@ Skills: React, MongoDB, Node.js, Python, PostgreSQL</pre>
       const total = jd.requiredSkills.length;
 
       if (total === 0) {
-        parts.push('No specific tech skills were detected in the job description — skill scoring was skipped.');
+        parts.push('No specific skills were detected in the job description — skill scoring was skipped. Try listing skills like Recruitment, Payroll, Node.js, etc. under "Required Skills".');
       } else if (score.matched.length === total) {
         parts.push(`All ${total} required skills present.`);
       } else {
@@ -2081,11 +2162,11 @@ Skills: React, MongoDB, Node.js, Python, PostgreSQL</pre>
       allTab.classList.add('active');
       allTab.setAttribute('aria-selected', 'true');
 
-      // Warn if JD has no detectable tech skills
+      // Warn if JD has no detectable skills
       if (jd.requiredSkills.length === 0) {
         const warn = document.createElement('div');
         warn.className = 'jd-warning';
-        warn.innerHTML = '&#9888; No tech skills detected in the JD — skill scores will be 0 for all candidates. Try listing specific tools (e.g. React, Python, AWS) under "Required Skills".';
+        warn.innerHTML = '&#9888; No skills detected in the JD — skill scores will be 0. List specific skills under "Required Skills" (e.g. Recruitment, Payroll, Node.js, AWS).';
         container.appendChild(warn);
       }
 
@@ -2099,11 +2180,16 @@ Skills: React, MongoDB, Node.js, Python, PostgreSQL</pre>
         // Circular arc: r=15.9 gives circumference ≈ 100, so score = dasharray value directly
         const arc = Math.min(Math.max(r.score.total, 0), 100);
 
-        const MAX_CHIPS = 8;
+        const MAX_CHIPS = 10;
         const matchedShow  = r.score.matched.slice(0, MAX_CHIPS);
         const matchedExtra = r.score.matched.length - matchedShow.length;
         const missingShow  = r.score.missing.slice(0, MAX_CHIPS);
         const missingExtra = r.score.missing.length - missingShow.length;
+
+        // All skills detected in resume (not just JD-matched ones)
+        const MAX_ALL = 16;
+        const allSkillsShow  = r.parsed.skills.slice(0, MAX_ALL);
+        const allSkillsExtra = r.parsed.skills.length - allSkillsShow.length;
 
         // Bar widths capped at 100% to prevent CSS overflow
         const skillBarW = SCORING_WEIGHTS.skills     > 0 ? Math.min((r.score.skillScore    / SCORING_WEIGHTS.skills)     * 100, 100) : 0;
@@ -2170,6 +2256,16 @@ Skills: React, MongoDB, Node.js, Python, PostgreSQL</pre>
                       ? missingShow.map(s => `<span class="skill-chip missed">&#8212; ${escapeHtml(s)}</span>`).join('')
                       : '<span style="font-size:0.78rem;color:var(--muted);font-style:italic">All matched!</span>'}
                     ${missingExtra > 0 ? `<span class="skill-more">+${missingExtra} more</span>` : ''}
+                  </div>
+                </div>
+
+                <div class="detail-block full-width">
+                  <div class="detail-sec-label">All skills detected in resume</div>
+                  <div class="skills-row">
+                    ${allSkillsShow.length
+                      ? allSkillsShow.map(s => `<span class="skill-chip detected">&#9632; ${escapeHtml(s)}</span>`).join('')
+                      : '<span style="font-size:0.78rem;color:var(--muted);font-style:italic">No recognisable skills detected — check if the resume text parsed correctly.</span>'}
+                    ${allSkillsExtra > 0 ? `<span class="skill-more">+${allSkillsExtra} more</span>` : ''}
                   </div>
                 </div>
 
@@ -2407,7 +2503,8 @@ Skills: React, MongoDB, Node.js, Python, PostgreSQL</pre>
       listEl.hidden = false;
       listEl.innerHTML = loadedResumeFiles.map((f, i) => `
         <div class="file-list-item">
-          <span>&#128196; ${escapeHtml(f.name)}</span>
+          <svg class="file-list-item-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="file-list-item-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
           <button class="file-remove-btn" data-idx="${i}" title="Remove">&#10005;</button>
         </div>
       `).join('');
